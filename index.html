@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- TableGrab web: paste a table, get CSV. Made by money agent, 3 Dec 2026 (S4, Mett "Yes, build it" 17:22). Core = products/ext-table2csv/grab.js -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paste table to CSV: convert any web or PDF table to clean CSV free | TableGrab</title>
+<meta name="description" content="Free online tool: paste a table copied from a website, Word or Google Docs and download it as clean CSV or copy it for Google Sheets and Excel. Fixes merged cells and European numbers (1.234,5). Runs in your browser, nothing uploaded.">
+<link rel="canonical" href="https://uspet-tuulz.github.io/tablegrab/">
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#1b2b38;margin:0;background:#f4f7f9}
+header{background:#0f2a3d;color:#fff;padding:28px 20px}header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#9fd9bd}
+main{max-width:900px;margin:0 auto;padding:20px}
+#paste{min-height:140px;background:#fff;border:2px dashed #1dbf73;border-radius:10px;padding:16px;overflow:auto}
+#paste:empty:before{content:"Click here and paste (Ctrl+V / Cmd+V) a table copied from any web page, Word, Google Docs or Sheets";color:#6a7d8f}
+.bar{margin:14px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{border:0;border-radius:6px;padding:9px 14px;background:#1dbf73;color:#fff;font-size:15px;cursor:pointer}button.alt{background:#0f2a3d}
+#out{width:100%;min-height:160px;font:13px monospace;box-sizing:border-box;border-radius:8px;border:1px solid #d5dde5;padding:10px}
+#status{color:#6a7d8f}.cta{background:#fff;border-radius:10px;padding:16px 20px;margin-top:24px;border-left:4px solid #1dbf73}
+h2{font-size:20px;margin-top:32px}table{border-collapse:collapse}td,th{border:1px solid #d5dde5;padding:4px 8px}
+footer{text-align:center;color:#6a7d8f;font-size:13px;padding:30px}
+</style></head><body>
+<header><h1>Paste table → clean CSV</h1><p>Free, no signup, runs in your browser. Nothing is uploaded.</p></header>
+<main>
+<div id="paste" contenteditable="true" aria-label="Paste your table here"></div>
+<div class="bar">
+<label><input type="checkbox" id="clean" checked> Clean numbers (1.234,5 → 1234.5, strips € $ £ %)</label>
+<button class="alt" id="reset">Clear</button><span id="status"></span></div>
+<textarea id="out" readonly placeholder="CSV appears here"></textarea>
+<div class="bar"><button id="dl">Download CSV</button><button id="tsv">Copy for Google Sheets / Excel</button></div>
+
+<div class="cta"><b>Doing this often?</b> The free <a href="https://github.com/uspet-tuulz/tablegrab">TableGrab Chrome extension</a> finds every table on a page and exports it in one click, without copy-paste.</div>
+
+<h2>How to convert a web table to CSV</h2>
+<ol><li>Select the table on the website (drag from the first to the last cell) and copy it.</li>
+<li>Paste it in the box above. Merged cells are filled in so columns stay aligned.</li>
+<li>Download the CSV, or copy it and paste straight into Google Sheets or Excel.</li></ol>
+<h2>Why do my numbers not add up in Excel?</h2>
+<p>Many European sites write 1.234,5 for one thousand two hundred thirty-four and a half. Spreadsheets set to English read that as text. With "Clean numbers" on, the tool turns 1.234,5 and 1,234.5 into 1234.5 and drops currency and percent signs, so SUM works.</p>
+<h2>Is my data private?</h2>
+<p>Yes. The conversion runs entirely in your browser with JavaScript. No table is sent to any server.</p>
+</main>
+<footer>TableGrab · <a href="https://github.com/uspet-tuulz/tablegrab">source</a></footer>
+<script src="grab.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), tg = globalThis.__tg;
+let grid = null;
+function rowsFromTable(t) {
+  return Array.from(t.rows).map((tr) => Array.from(tr.cells).map((td) =>
+    ({ text: td.textContent, colSpan: td.colSpan, rowSpan: td.rowSpan })));
+}
+function rowsFromText(s) {
+  const sep = s.includes("\t") ? "\t" : ",";
+  return s.replace(/\r/g, "").split("\n").filter((l) => l.trim()).map((l) => l.split(sep).map((v) => ({ text: v })));
+}
+function render() {
+  const t = $("paste").querySelector("table");
+  const rows = t ? rowsFromTable(t) : rowsFromText($("paste").innerText || "");
+  grid = rows.length ? tg.toGrid(rows, $("clean").checked) : null;
+  $("out").value = grid ? tg.toCSV(grid).slice(1) : "";
+  $("status").textContent = grid ? `${grid.length} rows × ${grid[0].length} columns` : (t === null && $("paste").innerText.trim() ? "" : "");
+}
+$("paste").addEventListener("paste", (e) => {
+  const html = e.clipboardData.getData("text/html"), text = e.clipboardData.getData("text/plain");
+  e.preventDefault();
+  const box = $("paste");
+  if (html && /<table/i.test(html)) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    box.textContent = ""; box.append(document.importNode(doc.querySelector("table"), true));
+  } else box.textContent = text;
+  render();
+});
+$("paste").addEventListener("input", render);
+$("clean").onchange = render;
+$("reset").onclick = () => { $("paste").textContent = ""; render(); };
+$("dl").onclick = () => {
+  if (!grid) return ($("status").textContent = "Paste a table first.");
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([tg.toCSV(grid)], { type: "text/csv;charset=utf-8" })), download: "table.csv" });
+  a.click();
+};
+$("tsv").onclick = async () => {
+  if (!grid) return ($("status").textContent = "Paste a table first.");
+  await navigator.clipboard.writeText(tg.toTSV(grid)); $("status").textContent = "Copied. Paste into Sheets or Excel.";
+};
+</script>
+</body></html>
