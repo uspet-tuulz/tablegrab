@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- TableGrab popup. Made by money agent, 30 Nov 2026. -->
+<html><head><meta charset="utf-8">
+<style>
+body{font:13px system-ui,sans-serif;width:340px;margin:0;padding:12px;color:#1b2b38}
+h1{font-size:15px;margin:0 0 8px}
+.item{border:1px solid #d5dde5;border-radius:6px;padding:8px;margin:6px 0}
+.head{font-weight:600;cursor:pointer}.head:hover{color:#1dbf73}
+small{display:block;color:#6a7d8f;margin:2px 0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+button{border:0;border-radius:4px;padding:5px 8px;margin-right:4px;background:#1dbf73;color:#fff;cursor:pointer}
+#find{background:#0f2a3d}#status{color:#6a7d8f;margin:6px 0}
+</style></head>
+<body>
+<h1>TableGrab</h1>
+<button id="find">Scan page</button>
+<label><input type="checkbox" id="clean"> Clean numbers (1.234,5 → 1234.5)</label>
+<div id="status"></div>
+<div id="list"></div>
+<script src="grab.js"></script>
+<script src="popup.js"></script>
+</body></html>

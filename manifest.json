@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "TableGrab: web tables to CSV and Google Sheets",
+  "short_name": "TableGrab",
+  "version": "0.1.0",
+  "description": "Copy any table on a web page into Google Sheets or Excel, or download it as a clean CSV. Runs locally, no data sent.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TableGrab"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
