@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Made by money agent via scripts/tg_site.py, 13 Dec 2026 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix 1.234,5 numbers in CSV and Excel (European decimal comma) | TableGrab</title>
+<meta name="description" content="Numbers like 1.234,5 or 12,5 € read as text in Excel and Sheets, so SUM returns 0. Paste your table here and get 1234.5 back. Free, runs in your browser.">
+<link rel="canonical" href="https://uspet-tuulz.github.io/tablegrab/fix-european-numbers-csv/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What about 1,234.5?", "acceptedAnswer": {"@type": "Answer", "text": "It is read as the English format and also becomes 1234.5."}}, {"@type": "Question", "name": "Does it change text columns?", "acceptedAnswer": {"@type": "Answer", "text": "Only cells that look like numbers are changed. Names, dates and codes stay as they are."}}, {"@type": "Question", "name": "Can I switch it off?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, untick Clean numbers and the table is exported exactly as written."}}]}</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;color:#1b2b38;margin:0;background:#f4f7f9}header{background:#0f2a3d;color:#fff;padding:26px 20px}header a{color:#9fd9bd;text-decoration:none}header h1{margin:6px 0 0;font-size:26px}main{max-width:760px;margin:0 auto;padding:20px}.cta{background:#fff;border-radius:10px;padding:16px 20px;margin:24px 0;border-left:4px solid #1dbf73}a{color:#0b7a50}footer{text-align:center;color:#6a7d8f;font-size:13px;padding:30px}</style></head><body>
+<header><a href="../">TableGrab</a><h1>Fix European numbers (1.234,5) in CSV</h1></header>
+<main><p>Italian, German, Spanish and Bulgarian sites write one thousand two hundred thirty-four and a half as 1.234,5. A spreadsheet set to English reads that as text, so totals show 0. TableGrab converts them:</p>
+<ol><li>Copy the table with the odd numbers and paste it into the TableGrab box.</li><li>Keep Clean numbers ticked. 1.234,5 becomes 1234.5, and the euro, dollar, pound and percent signs are removed.</li><li>Download the CSV or copy it into your sheet. SUM and sorting now work.</li></ol>
+<div class="cta"><b>Do this often?</b> The free <a href="https://github.com/uspet-tuulz/tablegrab">TableGrab Chrome extension</a> finds every table on a page and exports it in one click. <a href="../">Try the paste tool</a> first, no install.</div>
+<h2>Questions</h2><h3>What about 1,234.5?</h3><p>It is read as the English format and also becomes 1234.5.</p><h3>Does it change text columns?</h3><p>Only cells that look like numbers are changed. Names, dates and codes stay as they are.</p><h3>Can I switch it off?</h3><p>Yes, untick Clean numbers and the table is exported exactly as written.</p>
+<h2>More guides</h2><ul><li><a href="../html-table-to-csv/">HTML table to CSV</a></li><li><a href="../copy-table-from-website-to-excel/">Copy a table from a website to Excel</a></li><li><a href="../copy-table-to-google-sheets/">Copy a web table into Google Sheets</a></li></ul>
+</main><footer>TableGrab · <a href="../">paste tool</a> · <a href="https://github.com/uspet-tuulz/tablegrab">source</a></footer>
+</body></html>

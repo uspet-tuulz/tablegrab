@@ -8,8 +8,8 @@ async function run(fn, args = []) {
   return res && res.result;
 }
 
-function download(text, name) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+function download(text, name, type = "text/csv;charset=utf-8") {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const a = Object.assign(document.createElement("a"), { href: url, download: name });
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -22,6 +22,9 @@ async function act(i, kind) {
   if (!g) return status("Table not found, reload and try again.");
   // toCSV/toTSV are pure: use the copy loaded in the popup
   if (kind === "csv") { download(window.__tg.toCSV(g), `table-${i + 1}.csv`); status("CSV downloaded."); }
+  else if (kind === "xlsx") { download(window.__tg.toXLSX(g), `table-${i + 1}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); status("Excel file downloaded."); }
+  else if (kind === "json") { download(window.__tg.toJSON(g), `table-${i + 1}.json`, "application/json"); status("JSON downloaded."); }
+  else if (kind === "md") { await navigator.clipboard.writeText(window.__tg.toMarkdown(g)); status("Markdown copied."); }
   else { await navigator.clipboard.writeText(window.__tg.toTSV(g)); status("Copied. Paste into Sheets or Excel."); }
 }
 
@@ -44,10 +47,15 @@ async function find() {
     p.textContent = t.head || "(no header)";
     const b1 = Object.assign(document.createElement("button"), { textContent: "Copy for Sheets" });
     const b2 = Object.assign(document.createElement("button"), { textContent: "Download CSV" });
+    const more = [["Excel (.xlsx)", "xlsx"], ["JSON", "json"], ["Markdown", "md"]].map(([label, k]) => {
+      const b = Object.assign(document.createElement("button"), { textContent: label });
+      b.onclick = () => act(t.i, k);
+      return b;
+    });
     b1.onclick = () => act(t.i, "tsv");
     b2.onclick = () => act(t.i, "csv");
     h.onclick = () => run((i) => globalThis.__tg.highlight(i), [t.i]);
-    div.append(h, p, b1, b2);
+    div.append(h, p, b1, b2, ...more);
     box.append(div);
   }
 }

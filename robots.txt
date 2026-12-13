@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uspet-tuulz.github.io/tablegrab/sitemap.xml
