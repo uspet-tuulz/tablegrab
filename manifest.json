@@ -3,7 +3,7 @@
   "name": "TableGrab: web tables to CSV and Google Sheets",
   "short_name": "TableGrab",
   "version": "0.2.0",
-  "description": "Copy any table on a web page into Google Sheets or Excel, or download it as CSV, Excel (.xlsx), JSON or Markdown. Runs locally, no data sent.",
+  "description": "Copy any web table into Google Sheets or Excel, or download it as CSV, XLSX, JSON or Markdown. Runs locally, no data sent.",
   "permissions": [
     "activeTab",
     "scripting",
